@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Regalo de aniversario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="particles" id="particles"></div>
+
+  <header>
+    <div class="hearts-row">❤️ </div>
+    <h1 class="title">Feliz Aniversario mi niña hermosa</h1>
+    <p class="subtitle">Acaricia al perrito panzon</p>
+  </header>
+
+  <main>
+    <div class="dog-wrapper">
+      <canvas id="dogCanvas" width="340" height="340"></canvas>
+      <div class="paw-hint">
+        <span>¡acariciame!</span>
+      </div>
+    </div>
+
+    <div class="message-box" id="messageBox">
+      <p id="loveMessage">...</p>
+      <div class="message-count" id="petCount">Caricias: 0</div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="footer-text">Hecho con mucho amor </p>
+  </footer>
+
+  <script src="dog.js"></script>
+  <script src="particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* ===== VARIABLES ===== */
+:root {
+  --vino: #6B0F1A;
+  --vino-dark: #3D0008;
+  --vino-mid: #8B1A2A;
+  --vino-light: #A93347;
+  --negro: #0D0D0D;
+  --blanco: #FFFFFF;
+  --crema: #FFF5F7;
+  --gold: #D4A0A7;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  font-family: 'Lora', Georgia, serif;
+  background: var(--negro);
+  color: var(--blanco);
+  overflow-x: hidden;
+}
+
+/* ===== FONDO ===== */
+body {
+  background: radial-gradient(ellipse at 50% 0%, var(--vino-dark) 0%, #1a0005 40%, var(--negro) 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(107,15,26,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 80% 20%, rgba(169,51,71,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== PARTÍCULAS ===== */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  font-size: 14px;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== HEADER ===== */
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 20px;
+  animation: fadeDown 1s ease both;
+}
+
+.hearts-row {
+  font-size: 22px;
+  margin-bottom: 8px;
+  letter-spacing: 10px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  color: var(--blanco);
+  text-shadow:
+    0 0 20px rgba(169,51,71,0.8),
+    0 0 40px rgba(107,15,26,0.6),
+    2px 2px 0px var(--vino-dark);
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: clamp(0.85rem, 3vw, 1.05rem);
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MAIN ===== */
+main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ===== PERRITO ===== */
+.dog-wrapper {
+  position: relative;
+  cursor: pointer;
+  animation: fadeIn 1.2s ease 0.3s both;
+}
+
+#dogCanvas {
+  display: block;
+  border-radius: 50%;
+  border: 3px solid var(--vino-light);
+  box-shadow:
+    0 0 0 6px rgba(107,15,26,0.4),
+    0 0 30px rgba(169,51,71,0.5),
+    0 0 60px rgba(107,15,26,0.3);
+  transition: box-shadow 0.3s, transform 0.2s;
+  background: #1a0008;
+}
+
+#dogCanvas:hover {
+  box-shadow:
+    0 0 0 8px rgba(169,51,71,0.5),
+    0 0 40px rgba(169,51,71,0.7),
+    0 0 80px rgba(107,15,26,0.4);
+  transform: scale(1.03);
+}
+
+#dogCanvas:active {
+  transform: scale(0.97);
+}
+
+.paw-hint {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--vino);
+  color: var(--blanco);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  border: 1px solid var(--vino-light);
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  animation: blink 2.5s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ===== MENSAJE ===== */
+.message-box {
+  width: 100%;
+  min-height: 100px;
+  background: linear-gradient(135deg, rgba(107,15,26,0.35) 0%, rgba(13,13,13,0.6) 100%);
+  border: 1px solid rgba(169,51,71,0.5);
+  border-radius: 20px;
+  padding: 24px 28px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 4px 30px rgba(107,15,26,0.3);
+  animation: fadeIn 1.4s ease 0.5s both;
+  transition: all 0.4s ease;
+}
+
+.message-box.glow {
+  border-color: var(--vino-light);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 4px 40px rgba(169,51,71,0.5);
+}
+
+#loveMessage {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.1rem, 5vw, 1.45rem);
+  color: var(--crema);
+  line-height: 1.5;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease;
+}
+
+#loveMessage.fade-out { opacity: 0; }
+#loveMessage.fade-in  { opacity: 1; }
+
+.message-count {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--gold);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* ===== CORAZONES VOLADORES ===== */
+.flying-heart {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 999;
+  animation: flyHeart 1.2s ease-out forwards;
+}
+@keyframes flyHeart {
+  0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.8) rotate(20deg); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 30px;
+  padding-bottom: 20px;
+  animation: fadeIn 2s ease 1s both;
+}
+.footer-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.1rem;
+  color: var(--gold);
+  opacity: 0.75;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 400px) {
+  #dogCanvas { width: 280px; height: 280px; }
+  .message-box { padding: 18px 16px; }
+}
